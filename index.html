@@ -1,9 +1,21 @@
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رسالة الوسام العقارية</title>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#1a2e4a" />
+
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -167,25 +179,33 @@
       <h2 class="section-title">نحن هنا لمساعدتك</h2>
       <div class="contact-grid">
         <div class="contact-form-wrap">
-          <form class="contact-form" id="contact-form">
+          <form class="contact-form" id="contact-form" novalidate>
             <div class="form-group">
               <label for="name">الاسم</label>
               <input type="text" id="name" placeholder="اسمك الكريم" required />
+              <span class="form-error" id="name-error"></span>
             </div>
             <div class="form-group">
               <label for="phone">رقم التواصل</label>
               <input type="tel" id="phone" placeholder="05xxxxxxxx" required />
+              <span class="form-error" id="phone-error"></span>
             </div>
             <div class="form-group">
               <label for="message">الرسالة</label>
               <textarea id="message" rows="4" placeholder="كيف نستطيع مساعدتك؟"></textarea>
+              <span class="form-error" id="message-error"></span>
             </div>
+            <span class="form-error" id="form-error"></span>
             <button type="submit" class="btn-primary btn-full">إرسال</button>
           </form>
         </div>
         <div class="contact-info">
           <h3 class="contact-info-title">تابعنا</h3>
           <div class="social-links">
+            <a href="tel:+966556654013" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span dir="ltr">+966 55 665 4013</span>
+            </a>
             <a href="https://www.x.com/rasalehalwassam" target="_blank" class="social-link">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
               <span>rasalehalwassam@</span>
@@ -202,6 +222,22 @@
             <div class="lic-row"><span>فال — الوساطة والتسويق</span><span class="lic-num">1200034807</span></div>
           </div>
         </div>
+      </div>
+      <div class="map-wrap">
+        <h3 class="contact-info-title">موقعنا</h3>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps?q=21.6116126,39.1195973&z=16&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="موقع رسالة الوسام العقارية على الخريطة">
+          </iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/NNweuV3oK9ST8zMn9" target="_blank" class="map-link">فتح الموقع في خرائط جوجل ←</a>
       </div>
     </div>
   </section>
