@@ -431,6 +431,21 @@ a { text-decoration: none; color: inherit; }
  
 .auction-icon { font-size: 40px; margin-bottom: 16px; }
 .auction-icon-muted { font-size: 40px; margin-bottom: 16px; opacity: 0.3; }
+
+.auction-gallery {
+  margin: -36px -32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.auction-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
  
 .auction-name {
   font-size: 22px;
