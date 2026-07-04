@@ -19,6 +19,18 @@ function sanitize(str) {
   return String(str).replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// بعض أدوات إدارة متغيرات البيئة تُضيف BOM (U+FEFF) بداية القيمة بالخطأ
+const BOM = String.fromCharCode(0xFEFF);
+function cleanEnvVar(v) {
+  v = v || '';
+  if (v.charAt(0) === BOM) v = v.slice(1);
+  return v.trim();
+}
+
+const GMAIL_USER = cleanEnvVar(process.env.GMAIL_USER);
+const GMAIL_APP_PASSWORD = cleanEnvVar(process.env.GMAIL_APP_PASSWORD);
+const CONTACT_RECEIVER = cleanEnvVar(process.env.CONTACT_RECEIVER);
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -49,15 +61,15 @@ module.exports = async (req, res) => {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD
+        user: GMAIL_USER,
+        pass: GMAIL_APP_PASSWORD
       }
     });
 
     await transporter.sendMail({
-      from: `"موقع رسالة الوسام العقارية" <${process.env.GMAIL_USER}>`,
-      to: process.env.CONTACT_RECEIVER,
-      replyTo: process.env.GMAIL_USER,
+      from: `"موقع رسالة الوسام العقارية" <${GMAIL_USER}>`,
+      to: CONTACT_RECEIVER,
+      replyTo: GMAIL_USER,
       subject: `رسالة جديدة من الموقع - ${cleanName}`,
       html: `
         <div dir="rtl" style="font-family: Tajawal, Arial, sans-serif; font-size: 15px; color: #1a2e4a;">
